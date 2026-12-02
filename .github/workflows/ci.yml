@@ -20,7 +20,7 @@ jobs:
 
       - uses: actions/setup-python@7f4fc3e22c37d6ff65e88745f38bd3157c663f7c  # v4
         with:
-          python-version: 3.8
+          python-version: 3.12
 
       - name: Set up chart-testing
         uses: helm/chart-testing-action@afea100a513515fbd68b0e72a7bb0ae34cb62aec  # v2.3.1
