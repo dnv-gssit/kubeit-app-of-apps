@@ -1,0 +1,4 @@
+---
+vpa:
+  enabled: true
+  minReplicas: 1

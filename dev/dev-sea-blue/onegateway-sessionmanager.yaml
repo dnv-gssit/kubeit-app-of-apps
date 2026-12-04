@@ -1,5 +1,23 @@
 ---
 deploy:
+  vpa:
+    enabled: true
+    # Cluster VPA (1.5) has no "InPlace" mode; minReplicas 1 lets it evict the single replica
+    updateMode: "Recreate"
+    minReplicas: 1
+    containerPolicies:
+      mainContainer:
+        minAllowed:
+          cpu: 10m
+          memory: 64Mi
+        maxAllowed:
+          cpu: "1"
+          memory: 512Mi
+        controlledResources:
+          - cpu
+          - memory
+        controlledValues: RequestsAndLimits
+
   initContainers:
     - name: wait-for-redis
       image: kubeitglobalsvcauxacrwe.azurecr.io/owncloudci/wait-for:latest
@@ -67,3 +85,7 @@ redis:
     registry: kubeitglobalsvcauxacrwe.azurecr.io
     repository: bitnami/redis
     tag: 8.2.1-debian-12-r0
+
+redisVpa:
+  enabled: true
+  minReplicas: 1

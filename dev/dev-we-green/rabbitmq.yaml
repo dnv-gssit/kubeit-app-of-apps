@@ -28,3 +28,7 @@ externalSecrets:
       - azureSecretName: default-test-user-creds
         key: default_user.conf
     name: rabbitmq-test-default-user
+
+vpa:
+  enabled: true
+  minReplicas: 1

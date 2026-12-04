@@ -62,3 +62,21 @@ resources:
   limits:
     cpu: 300m
     memory: 128Mi
+
+vpa:
+  enabled: true
+  # Cluster VPA (1.5) has no "InPlace" mode; minReplicas 1 lets it evict the single replica
+  updateMode: "Recreate"
+  minReplicas: 1
+  containerPolicies:
+    mainContainer:
+      minAllowed:
+        cpu: 10m
+        memory: 64Mi
+      maxAllowed:
+        cpu: "1"
+        memory: 512Mi
+      controlledResources:
+        - cpu
+        - memory
+      controlledValues: RequestsAndLimits

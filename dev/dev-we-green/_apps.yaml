@@ -6,7 +6,7 @@ applications:
     serviceChart:
       repoURL: https://dnv-gssit.github.io/kubeit-charts
       chart: kubeit-deployment-chart
-      targetRevision: 2.2.7
+      targetRevision: 2.3.1
 
   - name: onegateway-sessionmanager
     namespace: tenant2-onegateway
@@ -14,7 +14,7 @@ applications:
     serviceChart:
       repoURL: https://dnv-gssit.github.io/kubeit-charts
       chart: session-manager
-      targetRevision: 1.0.0
+      targetRevision: 1.3.0
 
   - name: onegateway-workload
     namespace: tenant2-onegateway
@@ -46,4 +46,4 @@ applications:
     serviceChart:
       repoURL: https://dnv-gssit.github.io/kubeit-charts
       chart: kubeit-rabbitmq-chart
-      targetRevision: 0.2.61
+      targetRevision: 0.2.62
