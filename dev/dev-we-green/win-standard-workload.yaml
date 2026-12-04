@@ -57,7 +57,7 @@ tolerations:
 resources:
   limits:
     cpu: 300m
-    memory: 256Mi
+    memory: 100Mi
   requests:
     cpu: 100m
-    memory: 256Mi
+    memory: 100Mi
