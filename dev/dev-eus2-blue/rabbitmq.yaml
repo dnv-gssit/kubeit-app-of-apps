@@ -1,7 +1,17 @@
 ---
 tenantName: tenant2
+vpa:
+  enabled: true
+  minReplicas: 1
 rabbitmqCluster:
   image: kubeitglobalsvcauxacrwe.azurecr.io/library/rabbitmq:4.3-management
+  spec:
+    resources:
+      requests:
+        memory: "148Mi"
+        cpu: "10m"
+      limits:
+        memory: "148Mi"
 persistentVolume:
   external: false
   storageClassName: azurefile-csi

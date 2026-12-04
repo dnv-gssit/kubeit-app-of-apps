@@ -53,6 +53,31 @@ deploy:
   secretStore:
     vaultUrl: "https://kubeit-dev-kv-sh-we.vault.azure.net/"
 
+  resources:
+    requests:
+      cpu: 50m
+      memory: 100Mi
+    limits:
+      memory: 100Mi
+
+  vpa:
+    enabled: true
+    # Cluster VPA (1.5) has no "InPlace" mode; minReplicas 1 lets it evict the single replica
+    updateMode: "Recreate"
+    minReplicas: 1
+    containerPolicies:
+      mainContainer:
+        minAllowed:
+          cpu: 10m
+          memory: 64Mi
+        maxAllowed:
+          cpu: "1"
+          memory: 512Mi
+        controlledResources:
+          - cpu
+          - memory
+        controlledValues: RequestsAndLimits
+
   externalSecrets:
     - name: ancris-session-manager
       refs:
@@ -63,3 +88,14 @@ redis:
     registry: kubeitglobalsvcauxacrwe.azurecr.io
     repository: bitnami/redis
     tag: 8.2.1-debian-12-r0
+  master:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 100Mi
+      limits:
+        memory: 100Mi
+
+redisVpa:
+  enabled: true
+  minReplicas: 1
