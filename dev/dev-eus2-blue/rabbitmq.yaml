@@ -8,10 +8,10 @@ rabbitmqCluster:
   spec:
     resources:
       requests:
-        memory: "148Mi"
+        memory: "256Mi"
         cpu: "10m"
       limits:
-        memory: "148Mi"
+        memory: "512Mi"
 persistentVolume:
   external: false
   storageClassName: azurefile-csi
